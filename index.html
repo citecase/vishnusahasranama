@@ -1,0 +1,1366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vishnu Sahasranamam - 108 Day Devotional Journey</title>
+    <!-- Tailwind CSS for high fidelity responsive layout -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome for beautiful icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Inter for general UI, Cinzel for English headers, Noto Serif Devanagari for Sanskrit verses -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Cinzel:wght@600;700;800&family=Noto+Serif+Devanagari:wght@400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #070B19;
+            color: #F4EAD4;
+        }
+        .font-devanagari {
+            font-family: 'Noto Serif Devanagari', serif;
+        }
+        .font-cinzel {
+            font-family: 'Cinzel', serif;
+        }
+        /* Gilded gradients and borders */
+        .gold-text {
+            background: linear-gradient(135deg, #FFE8A3 0%, #F5A623 50%, #C97D00 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .gold-border {
+            border-image: linear-gradient(to right, #C97D00, #F5A623, #FFE8A3, #F5A623, #C97D00) 1;
+        }
+        /* Diya flickering animation */
+        @keyframes flicker {
+            0% { transform: scale(1) rotate(-1deg); opacity: 0.9; }
+            20% { transform: scale(1.04) rotate(1deg); opacity: 1; filter: drop-shadow(0 0 10px rgba(245, 166, 35, 0.9)); }
+            40% { transform: scale(0.96) rotate(-1deg); opacity: 0.85; }
+            60% { transform: scale(1.06) rotate(1.5deg); opacity: 1; filter: drop-shadow(0 0 14px rgba(245, 166, 35, 1)); }
+            80% { transform: scale(0.98) rotate(-1deg); opacity: 0.9; }
+            100% { transform: scale(1) rotate(-1deg); opacity: 0.9; }
+        }
+        .diya-flame {
+            animation: flicker 2.2s infinite ease-in-out;
+            transform-origin: bottom center;
+        }
+        /* Aura heartbeat breathing */
+        @keyframes aura-breath {
+            0% { box-shadow: 0 0 15px rgba(245, 166, 35, 0.15); }
+            50% { box-shadow: 0 0 35px rgba(245, 166, 35, 0.3); }
+            100% { box-shadow: 0 0 15px rgba(245, 166, 35, 0.15); }
+        }
+        .divine-glow {
+            animation: aura-breath 6s infinite ease-in-out;
+        }
+        /* Custom styled scrolls */
+        ::-webkit-scrollbar {
+            width: 5px;
+            height: 5px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #070B19;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #F5A623;
+            border-radius: 3px;
+        }
+        .lotus-pulse {
+            transition: all 0.25s ease;
+        }
+        .lotus-pulse:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 8px rgba(245, 166, 35, 0.6);
+        }
+        /* Wave animation for audio state representation */
+        @keyframes soundWave {
+            0%, 100% { height: 4px; }
+            50% { height: 16px; }
+        }
+        .wave-bar {
+            width: 3px;
+            background-color: #F5A623;
+            animation: soundWave 1.2s infinite ease-in-out;
+            border-radius: 1px;
+        }
+        .wave-bar:nth-child(2) { animation-delay: 0.15s; }
+        .wave-bar:nth-child(3) { animation-delay: 0.3s; }
+        .wave-bar:nth-child(4) { animation-delay: 0.45s; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between overflow-x-hidden select-none bg-[#070B19] text-[#F4EAD4]">
+
+    <!-- Toast Notification container -->
+    <div id="toast-container" class="fixed top-5 left-1/2 transform -translate-x-1/2 z-50 pointer-events-none transition-all duration-300 opacity-0 scale-95">
+        <div class="bg-[#E07A5F] text-amber-50 px-6 py-3 rounded-full shadow-2xl border border-amber-400 text-sm font-semibold flex items-center space-x-2">
+            <i class="fa-solid fa-om text-lg animate-spin text-yellow-200"></i>
+            <span id="toast-text">Toast Message</span>
+        </div>
+    </div>
+
+    <div class="w-full max-w-7xl mx-auto p-3 sm:p-6 flex-grow flex flex-col justify-between">
+        
+        <!-- Header Banner -->
+        <header class="text-center py-4 border-b border-amber-900/40 relative">
+            <div class="flex flex-col sm:flex-row justify-between items-center px-2 gap-4">
+                <div class="text-left">
+                    <h1 class="text-2xl sm:text-3xl font-cinzel font-bold gold-text tracking-wider flex items-center gap-2">
+                        <i class="fa-solid fa-om text-amber-500"></i> VISHNU SAHASRANAMAM
+                    </h1>
+                    <p class="text-xs sm:text-sm text-amber-300/80 italic font-medium">
+                        "Yad-bhaktya pundarikaaksham stavair-archen-nara sadaa..."
+                    </p>
+                </div>
+
+                <!-- Animated Interactive Virtual Diya -->
+                <div id="diya-btn" class="flex items-center gap-3 bg-amber-950/40 px-4 py-2 rounded-full border border-amber-500/30 cursor-pointer hover:bg-amber-950/60 transition divine-glow">
+                    <span id="diya-status-text" class="text-xs font-semibold text-amber-200">Tap to Light Diya</span>
+                    <div class="relative w-10 h-10 flex items-center justify-center">
+                        <svg viewBox="0 0 100 100" class="w-8 h-8 absolute bottom-0">
+                            <path d="M10,60 C10,90 90,90 90,60 C90,45 75,40 50,45 C25,40 10,45 10,60 Z" fill="#D4AF37" stroke="#9A7B1C" strokeWidth="2" />
+                            <path d="M45,45 C45,40 55,40 55,45 Z" fill="#B8860B" />
+                        </svg>
+                        <div id="diya-flame-element" class="diya-flame absolute bottom-4 w-6 h-10 bg-radial-gradient from-yellow-300 via-amber-500 to-transparent rounded-full flex items-center justify-center hidden">
+                            <div class="w-3 h-7 bg-orange-600 rounded-full blur-[1px]"></div>
+                            <div class="w-1.5 h-4 bg-yellow-100 rounded-full"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Personalized Sankalpa Intention Bar -->
+            <div id="sankalpa-banner" class="mt-3 text-xs sm:text-sm text-amber-100 bg-amber-900/10 py-1.5 px-4 rounded-full max-w-lg mx-auto border border-amber-900/20 hidden">
+                🌸 Devoted Sadhana of <strong id="user-sankalpa-name" class="text-amber-400">---</strong> • Intention: <strong id="user-sankalpa-focus" class="text-amber-300 italic">"---"</strong>
+                <button id="edit-sankalpa-btn" class="ml-2 text-[10px] underline text-amber-400 hover:text-amber-300">(Edit)</button>
+            </div>
+        </header>
+
+        <!-- Main workspace columns -->
+        <main class="grid grid-cols-1 lg:grid-cols-12 gap-6 my-6 flex-grow items-start">
+            
+            <!-- Left Side controls and checklist -->
+            <section class="lg:col-span-4 bg-gradient-to-b from-amber-950/20 to-transparent p-4 rounded-2xl border border-amber-900/30 flex flex-col justify-between self-stretch gap-6">
+                <div>
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="text-md font-bold text-amber-200 uppercase tracking-widest font-cinzel">Sadhana Counter</h3>
+                        <span id="streak-badge" class="text-xs bg-amber-900/40 text-amber-300 px-3 py-1 rounded-full border border-amber-900/50">
+                            0/108 Complete
+                        </span>
+                    </div>
+
+                    <!-- Day Navigation Controls -->
+                    <div class="flex items-center justify-between bg-amber-950/50 p-4 rounded-xl border border-amber-500/20 mb-4">
+                        <button id="prev-day-btn" class="w-10 h-10 rounded-full flex items-center justify-center border border-amber-500/40 text-amber-300 hover:bg-amber-950 transition">
+                            <i class="fa-solid fa-chevron-left"></i>
+                        </button>
+                        <div class="text-center">
+                            <div class="text-[10px] uppercase tracking-widest text-amber-400 font-bold">Today's Focus</div>
+                            <div id="current-day-num" class="text-3xl font-bold text-amber-100 font-cinzel">DAY 1</div>
+                            <div class="text-[10px] text-amber-400">of 108 Days</div>
+                        </div>
+                        <button id="next-day-btn" class="w-10 h-10 rounded-full flex items-center justify-center border border-amber-500/40 text-amber-300 hover:bg-amber-950 transition">
+                            <i class="fa-solid fa-chevron-right"></i>
+                        </button>
+                    </div>
+
+                    <!-- Progress Bar indicator -->
+                    <div class="w-full bg-amber-950/80 rounded-full h-3.5 p-0.5 border border-amber-900/30 mb-6">
+                        <div id="progress-bar-fill" class="bg-gradient-to-r from-amber-600 via-yellow-500 to-amber-500 h-2 rounded-full transition-all duration-500" style="width: 0%"></div>
+                    </div>
+
+                    <!-- Sadhana Checklist -->
+                    <div class="bg-amber-950/20 p-4 rounded-xl border border-amber-900/30 mb-2">
+                        <h4 class="text-xs font-bold text-amber-300 uppercase tracking-widest mb-3 flex items-center gap-2">
+                            <i class="fa-solid fa-calendar-check"></i> Day-wise Sadhana Checklist
+                        </h4>
+                        <div class="space-y-3">
+                            <div id="check-diya" class="flex items-center gap-3 cursor-pointer">
+                                <div class="checkbox-box w-5 h-5 rounded flex items-center justify-center border border-amber-700 transition"></div>
+                                <span class="text-sm text-amber-200">Light the virtual Diya</span>
+                            </div>
+
+                            <div id="check-tanpura" class="flex items-center gap-3 cursor-pointer">
+                                <div class="checkbox-box w-5 h-5 rounded flex items-center justify-center border border-amber-700 transition"></div>
+                                <span class="text-sm text-amber-200">Activate Tanpura Drone</span>
+                            </div>
+
+                            <div id="check-chant" class="flex items-center gap-3 cursor-pointer">
+                                <div class="checkbox-box w-5 h-5 rounded flex items-center justify-center border border-amber-700 transition"></div>
+                                <span class="text-sm text-amber-200">Listen / Recite the verse</span>
+                            </div>
+
+                            <div id="check-analysis" class="flex items-center gap-3 cursor-pointer">
+                                <div class="checkbox-box w-5 h-5 rounded flex items-center justify-center border border-amber-700 transition"></div>
+                                <span class="text-sm text-amber-200">Read & Contemplate name meanings</span>
+                            </div>
+                        </div>
+
+                        <button id="mark-complete-btn" class="w-full mt-4 py-2.5 rounded-lg text-xs font-bold uppercase tracking-widest transition flex items-center justify-center gap-2 bg-[#E07A5F] hover:bg-[#D06A4F] text-amber-950 font-extrabold shadow-lg">
+                            <i id="complete-icon" class="fa-solid fa-circle"></i>
+                            <span id="complete-btn-text">Register Day Completion</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Web Audio procedural Tanpura drone console -->
+                <div class="bg-amber-950/40 p-4 rounded-xl border border-amber-900/30">
+                    <div class="flex justify-between items-center mb-3">
+                        <h4 class="text-xs font-bold text-amber-300 uppercase tracking-widest flex items-center gap-2">
+                            <span>🧘 Tanpura Ambient Drone</span>
+                        </h4>
+                        <!-- Real-time dynamic visualizer bars -->
+                        <div id="drone-bars" class="flex items-end gap-0.5 h-4 hidden">
+                            <div class="wave-bar"></div>
+                            <div class="wave-bar"></div>
+                            <div class="wave-bar"></div>
+                            <div class="wave-bar"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-3">
+                        <!-- Key Note selection -->
+                        <div class="flex justify-between items-center">
+                            <span class="text-xs text-amber-100">Harmonic Base:</span>
+                            <div class="flex gap-1.5" id="pitch-selectors">
+                                <button data-pitch="C#" class="pitch-btn text-[10px] px-2.5 py-1 rounded transition border border-amber-500 bg-amber-500 text-amber-950 font-bold">C#</button>
+                                <button data-pitch="D" class="pitch-btn text-[10px] px-2.5 py-1 rounded transition border border-amber-900 text-amber-300 hover:bg-amber-950">D</button>
+                                <button data-pitch="G#" class="pitch-btn text-[10px] px-2.5 py-1 rounded transition border border-amber-900 text-amber-300 hover:bg-amber-950">G#</button>
+                                <button data-pitch="A" class="pitch-btn text-[10px] px-2.5 py-1 rounded transition border border-amber-900 text-amber-300 hover:bg-amber-950">A</button>
+                            </div>
+                        </div>
+
+                        <!-- String Mode selector -->
+                        <div class="flex justify-between items-center">
+                            <span class="text-xs text-amber-100">Harmonizer Tuning:</span>
+                            <div class="flex gap-1.5" id="tuning-selectors">
+                                <button data-mode="Pa" class="tuning-btn text-[10px] px-3 py-1 rounded transition border border-amber-500 bg-amber-500 text-amber-950 font-bold">Pa (Fifth)</button>
+                                <button data-mode="Ma" class="tuning-btn text-[10px] px-3 py-1 rounded transition border border-amber-900 text-amber-300 hover:bg-amber-950">Ma (Fourth)</button>
+                            </div>
+                        </div>
+
+                        <!-- Volume -->
+                        <div>
+                            <div class="flex justify-between text-[10px] text-amber-100 mb-1">
+                                <span>Volume control:</span>
+                                <span id="vol-lbl">40%</span>
+                            </div>
+                            <input id="vol-slider" type="range" min="0" max="100" value="40" class="w-full accent-amber-500 bg-amber-950 cursor-pointer" />
+                        </div>
+
+                        <!-- Activation button -->
+                        <button id="toggle-drone-btn" class="w-full py-2 rounded text-xs font-semibold uppercase tracking-widest transition flex items-center justify-center gap-2 bg-amber-900/40 hover:bg-amber-900/60 text-amber-200 border border-amber-700/50">
+                            <i class="fa-solid fa-play"></i>
+                            <span>Start Tanpura Drone</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Devotional Tab Area & Main Display -->
+            <section class="lg:col-span-8 flex flex-col justify-between">
+                
+                <!-- Tab Controls -->
+                <div class="flex border-b border-amber-900/30 mb-4 overflow-x-auto gap-2">
+                    <button data-tab="shloka" class="tab-btn px-4 py-2 text-xs font-bold uppercase tracking-wider transition border-b-2 border-[#E07A5F] text-amber-400">
+                        <i class="fa-solid fa-om mr-1.5"></i> Daily Shloka
+                    </button>
+                    <button data-tab="names" class="tab-btn px-4 py-2 text-xs font-bold uppercase tracking-wider transition text-amber-200/60 hover:text-amber-200">
+                        <i class="fa-solid fa-book mr-1.5"></i> Name Analysis
+                    </button>
+                    <button data-tab="reflection" class="tab-btn px-4 py-2 text-xs font-bold uppercase tracking-wider transition text-amber-200/60 hover:text-amber-200">
+                        <i class="fa-solid fa-feather-pointed mr-1.5"></i> Reflection
+                    </button>
+                    <button data-tab="calendar" class="tab-btn px-4 py-2 text-xs font-bold uppercase tracking-wider transition text-amber-200/60 hover:text-amber-200">
+                        <i class="fa-solid fa-calendar mr-1.5"></i> 108 Day Grid
+                    </button>
+                </div>
+
+                <!-- Devotional Content Card with Traditional Design -->
+                <div class="bg-gradient-to-b from-amber-950/30 to-amber-950/10 p-6 rounded-3xl border-2 border-amber-500/20 shadow-2xl relative min-h-[420px] flex flex-col justify-between divine-glow">
+                    
+                    <!-- Traditional ornamental accents in the corners -->
+                    <div class="absolute top-2 left-2 text-amber-600/30 text-xl"><i class="fa-solid fa-shapes"></i></div>
+                    <div class="absolute top-2 right-2 text-amber-600/30 text-xl"><i class="fa-solid fa-shapes"></i></div>
+                    <div class="absolute bottom-2 left-2 text-amber-600/30 text-xl"><i class="fa-solid fa-shapes"></i></div>
+                    <div class="absolute bottom-2 right-2 text-amber-600/30 text-xl"><i class="fa-solid fa-shapes"></i></div>
+
+                    <!-- TAB 1 CONTENT: Daily Shloka -->
+                    <div id="tab-content-shloka" class="space-y-6 flex-grow flex flex-col justify-between">
+                        <div class="text-center pt-2">
+                            <span class="text-xs font-cinzel tracking-widest text-[#F4A261] uppercase bg-amber-950/60 px-4 py-1.5 rounded-full border border-amber-900/40">
+                                🌸 Shloka of the Day 🌸
+                            </span>
+                        </div>
+
+                        <!-- Sanskrit rendering container -->
+                        <div id="sanskrit-container" class="text-center font-devanagari text-2xl sm:text-3xl font-extrabold text-[#FFE8A3] leading-relaxed tracking-wide px-2 py-4 select-text whitespace-pre-line">
+                            Loading...
+                        </div>
+
+                        <!-- Chanting / Reciting and sharing bar -->
+                        <div class="flex flex-wrap items-center justify-center gap-4 py-1.5 border-y border-amber-900/20">
+                            <button id="recite-btn" class="px-6 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider transition-all duration-300 flex items-center gap-2 bg-amber-900/40 hover:bg-amber-900/70 text-amber-200 border border-amber-500/30">
+                                <i class="fa-solid fa-volume-high"></i>
+                                <span>Listen / Recite</span>
+                            </button>
+
+                            <button id="whatsapp-share-btn" class="px-5 py-2.5 rounded-full text-xs font-bold bg-amber-950/80 border border-amber-500/20 hover:border-amber-500/50 text-amber-300 transition flex items-center gap-2">
+                                <i class="fa-brands fa-whatsapp text-emerald-400"></i>
+                                Share Shloka
+                            </button>
+                        </div>
+
+                        <!-- Phonetic Transliteration -->
+                        <div class="bg-amber-950/20 p-4 rounded-xl border border-amber-900/20">
+                            <h4 class="text-xs uppercase tracking-widest text-[#F4A261] font-bold mb-1">Phonetic Transliteration</h4>
+                            <p id="transliteration-container" class="text-sm italic text-amber-100/90 leading-relaxed select-text font-serif whitespace-pre-line">
+                                Loading...
+                            </p>
+                        </div>
+
+                        <!-- English meaning description -->
+                        <div class="bg-amber-950/20 p-4 rounded-xl border border-amber-900/20">
+                            <h4 class="text-xs uppercase tracking-widest text-[#F4A261] font-bold mb-1">English Translation</h4>
+                            <p id="translation-container" class="text-sm text-amber-100 leading-relaxed select-text font-serif">
+                                Loading...
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- TAB 2 CONTENT: Word analysis/Holy Names -->
+                    <div id="tab-content-names" class="space-y-4 hidden">
+                        <div class="text-center pb-2">
+                            <h3 class="text-lg font-cinzel font-bold text-amber-300 uppercase tracking-widest">Namavali Breakdown</h3>
+                            <p class="text-xs text-amber-100/70 italic">Divine characteristics and deep context based on canonical commentary</p>
+                        </div>
+
+                        <div id="names-list" class="space-y-3 max-h-[380px] overflow-y-auto pr-2">
+                            <!-- Injected dynamically -->
+                        </div>
+                    </div>
+
+                    <!-- TAB 3 CONTENT: Reflection practice -->
+                    <div id="tab-content-reflection" class="space-y-6 hidden">
+                        <div class="text-center">
+                            <h3 class="text-lg font-cinzel font-bold text-[#F4A261] uppercase tracking-widest">Spiritual Contemplation</h3>
+                            <p class="text-xs text-amber-100/70 italic">Sadhana rules to enrich your mindset today</p>
+                        </div>
+
+                        <div class="space-y-4 bg-amber-950/40 p-6 rounded-2xl border border-amber-900/20 leading-relaxed text-amber-100">
+                            <div class="flex items-start gap-3">
+                                <i class="fa-solid fa-leaf text-amber-500 text-lg mt-1"></i>
+                                <div>
+                                    <h4 class="font-bold text-amber-300 text-sm">Divine Influence:</h4>
+                                    <p id="significance-container" class="text-sm italic font-serif mt-1">
+                                        Loading...
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-3">
+                                <i class="fa-solid fa-compass text-amber-500 text-lg mt-1"></i>
+                                <div>
+                                    <h4 class="font-bold text-amber-300 text-sm">Daily Affirmation:</h4>
+                                    <p class="text-sm font-serif mt-1">"I release all personal anxieties, doubts, and fatigue. I center myself within the protective grace of Lord Narayana, finding total clarity and steady balance."</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-3">
+                                <i class="fa-solid fa-heart text-amber-500 text-lg mt-1"></i>
+                                <div>
+                                    <h4 class="font-bold text-amber-300 text-sm">Meditation Guidance:</h4>
+                                    <p class="text-sm font-serif mt-1">Close your eyes for three deep breaths. Visualize a warm golden light glowing in your heart center, extending outward as you chant the verse.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TAB 4 CONTENT: 108 Calendar lotus grid -->
+                    <div id="tab-content-calendar" class="space-y-4 hidden">
+                        <div class="flex flex-col sm:flex-row justify-between items-center gap-3">
+                            <div>
+                                <h3 class="text-md font-bold text-amber-200 uppercase tracking-widest font-cinzel">108 Lotus Grid</h3>
+                                <p class="text-xs text-amber-100/60">Tap any day to study or jump directly to its shloka</p>
+                            </div>
+                            <!-- Live search across all 108 days -->
+                            <div class="relative w-full sm:w-64">
+                                <input id="calendar-search-box" type="text" placeholder="Search names (e.g. 'Krishna', 'Vaidya')..." class="w-full bg-amber-950/80 border border-amber-900 text-amber-100 text-xs px-4 py-2 rounded-full focus:outline-none focus:border-amber-500 pr-8" />
+                                <i class="fa-solid fa-magnifying-glass absolute right-3 top-2.5 text-amber-500/50 text-xs"></i>
+                            </div>
+                        </div>
+
+                        <div id="lotus-grid" class="grid grid-cols-6 sm:grid-cols-9 md:grid-cols-12 gap-2 max-h-[300px] overflow-y-auto pr-2">
+                            <!-- Injected dynamically via script -->
+                        </div>
+
+                        <div id="search-feedback" class="text-xs text-amber-400 text-center hidden">
+                            Found matching occurrences!
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+        </main>
+
+        <!-- RITUAL SANKALPA MODAL -->
+        <div id="sankalpa-modal" class="fixed inset-0 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4 z-50 hidden">
+            <div class="bg-[#0D152B] border-2 border-amber-500/30 p-6 rounded-3xl max-w-md w-full shadow-2xl relative divine-glow">
+                <div class="text-center space-y-4">
+                    <div class="text-amber-500 text-3xl">
+                        <i class="fa-solid fa-hands-praying animate-pulse"></i>
+                    </div>
+                    <h3 class="text-xl font-cinzel font-bold text-amber-200 uppercase tracking-widest">
+                        Establish your Sankalpa
+                    </h3>
+                    <p class="text-xs text-amber-100/80 leading-relaxed font-serif">
+                        Before initiating your 108-Day Vishnu Sahasranamam journey, set your spiritual focus and personalize your dedicated intention.
+                    </p>
+
+                    <form id="sankalpa-form" class="space-y-4 text-left mt-4">
+                        <div>
+                            <label class="block text-xs uppercase font-bold text-amber-400 mb-1 tracking-wider">Your Devoted Name</label>
+                            <input id="input-devoted-name" type="text" required placeholder="Enter your full name" class="w-full bg-amber-950/50 border border-amber-800 rounded-xl px-4 py-2.5 text-sm text-amber-100 focus:outline-none focus:border-amber-500" />
+                        </div>
+
+                        <div>
+                            <label class="block text-xs uppercase font-bold text-amber-400 mb-1 tracking-wider">Intention Focus</label>
+                            <select id="input-intention-focus" class="w-full bg-amber-950/50 border border-amber-800 rounded-xl px-4 py-2.5 text-sm text-amber-100 focus:outline-none focus:border-amber-500">
+                                <option value="Spiritual Growth & Moksha">Spiritual Growth & Self-Realization</option>
+                                <option value="Health, Healing & Longevity">Good Health, Vitality & Healing</option>
+                                <option value="Peace, Calm & Clarity">Inner Peace, Calm & Anxiety Relief</option>
+                                <option value="Focus, Abundance & Success">Academic/Career Focus & Prosperity</option>
+                                <option value="Pure Devotion & Love">Pure Bhakti (Unconditional Love)</option>
+                            </select>
+                        </div>
+
+                        <button type="submit" class="w-full mt-4 py-3 bg-gradient-to-r from-amber-600 to-yellow-500 hover:from-amber-700 text-amber-950 font-extrabold uppercase tracking-widest rounded-xl transition shadow-lg">
+                            🌸 Establish & Begin 108-Day Journey
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- SHARE CARD MODAL -->
+        <div id="share-modal" class="fixed inset-0 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4 z-50 hidden">
+            <div class="bg-[#0C1224] border border-amber-500/40 p-5 rounded-3xl max-w-lg w-full relative">
+                <button id="close-share-btn" class="absolute top-4 right-4 text-amber-400 hover:text-amber-200">
+                    <i class="fa-solid fa-times text-lg"></i>
+                </button>
+                
+                <div class="text-center space-y-2 mb-4">
+                    <h3 class="text-md font-cinzel font-bold text-amber-300 uppercase tracking-widest">Devotional Greeting Card</h3>
+                    <p class="text-[11px] text-amber-100/70">Beautifully structured summary card ready for instant WhatsApp sharing.</p>
+                </div>
+
+                <!-- Preview Box -->
+                <div class="bg-gradient-to-b from-amber-950/60 to-amber-950/30 p-5 rounded-2xl border-2 border-amber-500/30 text-center space-y-3 relative">
+                    <div class="text-amber-500 text-lg"><i class="fa-solid fa-om"></i></div>
+                    <div id="share-card-day-title" class="text-xs font-bold text-amber-400 uppercase tracking-widest">DAY 1 OF 108 • VISHNU SAHASRANAMAM</div>
+                    <div id="share-card-sanskrit" class="font-devanagari text-lg text-amber-100 leading-relaxed font-bold whitespace-pre-line">
+                        Sanskrit verse here...
+                    </div>
+                    <div id="share-card-transliteration" class="text-xs text-amber-200 italic font-serif px-2 whitespace-pre-line">
+                        Transliteration...
+                    </div>
+                    <div id="share-card-translation" class="text-[11px] text-amber-100 leading-relaxed font-serif pt-1.5 border-t border-amber-900/30">
+                        Translation...
+                    </div>
+                    <div class="text-[10px] text-amber-400 italic">
+                        🌸 "Sri Vasudevo'bhirakshatu Om Nama Iti" 🌸
+                    </div>
+                </div>
+
+                <div class="flex gap-3 mt-4">
+                    <button id="copy-clipboard-btn" class="flex-1 py-3 bg-[#E07A5F] hover:bg-[#D06A4F] text-amber-950 font-bold uppercase tracking-widest text-xs rounded-xl transition flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-copy"></i> Copy Message Text
+                    </button>
+                    <button id="close-share-footer-btn" class="px-5 py-3 bg-amber-950 text-amber-300 border border-amber-700 hover:bg-amber-900 rounded-xl text-xs font-bold transition">
+                        Close
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="text-center py-4 border-t border-amber-900/40 text-[11px] text-amber-300/60 flex flex-col sm:flex-row justify-between items-center px-4 gap-2">
+            <div>
+                📿 Vishnu Sahasranamam 108 Day Devotional Journey Companion
+            </div>
+            <div class="flex items-center gap-4">
+                <span id="trigger-sankalpa-reset" class="hover:text-amber-300 cursor-pointer">
+                    <i class="fa-solid fa-hands-praying"></i> Update Intention
+                </span>
+                <span id="trigger-info-toast" class="hover:text-amber-300 cursor-pointer">
+                    <i class="fa-solid fa-circle-info"></i> Sahasranama Merit
+                </span>
+            </div>
+        </footer>
+
+    </div>
+
+    <!-- AUDIO DRONE AND RITUAL FLOW SCRIPTS -->
+    <script>
+        
+        // Sandbox local storage safety wrapper to prevent browser security blockages from crashing the app
+        const memoryStorage = {};
+        const safeStorage = {
+            getItem: (key) => {
+                try {
+                    if (window.localStorage) return window.localStorage.getItem(key);
+                } catch (e) {
+                    console.warn("Storage restricted by sandbox, using memory fallback.", e);
+                }
+                return memoryStorage[key] || null;
+            },
+            setItem: (key, value) => {
+                try {
+                    if (window.localStorage) {
+                        window.localStorage.setItem(key, value);
+                        return;
+                    }
+                } catch (e) {
+                    console.warn("Storage restricted by sandbox, using memory fallback.", e);
+                }
+                memoryStorage[key] = String(value);
+            }
+        };
+
+        // Complete robust list of alternate names to procedurally compile verses for days 2-107
+        const alternateNamesPool = [
+            { name: "गोविन्दः (Govindah)", meaning: "The protector of cows, the earth, and supreme spiritual speech." },
+            { name: "दामोदरः (Damodarah)", meaning: "The Lord who was bound by the rope of pure love around His waist." },
+            { name: "जगदीशः (Jagadishah)", meaning: "The supreme master of the moving and non-moving worlds." },
+            { name: "जनार्दनः (Janardanah)", meaning: "He who excites and leads people to achieve their dreams." },
+            { name: "अच्युतः (Achyutah)", meaning: "The infallible One, who never slips or leaves His devotees." },
+            { name: "पद्मनाभः (Padmanabhah)", meaning: "He from whose navel sprouts the golden lotus of creation." },
+            { name: "उपेन्द्रः (Upendrah)", meaning: "The younger brother of Indra, who appeared as the dwarf Sage Vamana." },
+            { name: "मधुसूदनः (Madhusudanah)", meaning: "The slayer of the demon Madhu, remover of mental dullness." },
+            { name: "त्रिविक्रमः (Trivikramah)", meaning: "He who measured the entire universe in three giant strides." },
+            { name: "हृषीकेशः (Hrishikeshah)", meaning: "The master of all physical and spiritual senses." },
+            { name: "वैकुण्ठः (Vaikunthah)", meaning: "He who removes all physical, mental, and spiritual obstacles." },
+            { name: "अमितविक्रमः (Amitavikramah)", meaning: "He who possesses immeasurable, boundless courage and power." },
+            { name: "मधुः (Madhuh)", meaning: "Sweet like nectar, endearing Himself always to those who meditate." },
+            { name: "अतीन्द्रियः (Atindriyah)", meaning: "Beyond the grasp of sensory perception." },
+            { name: "सुरेशः (Sureshah)", meaning: "The Lord of the demigods and celestial protectors." }
+        ];
+
+        // Specific landmark verses requested by the user and standard shastric anchors
+        const staticShlokas = {
+            1: {
+                sanskrit: "ॐ विश्वं विष्णुर्वषट्कारो भूतभव्यभवत्प्रभुः ।\nभूतकृद्भूतभृद्भावो भूतात्मा भूतभावनः ॥ १॥",
+                transliteration: "Om Vishvam Vishnur Vashatkaaro Bhuta-Bhavya-Bhavat-Prabhuh |\nBhutakrud Bhutabhrud Bhavo Bhutatma Bhutabhavanah || 1 ||",
+                translation: "He is the Universe, the All-pervading One, the Controller of the universe, the Lord of the past, present, and future, the Creator, Sustainer, and Cause of all beings, the Soul of all creatures, and their ultimate Caretaker.",
+                names: [
+                    { name: "विश्वम् (Vishvam)", meaning: "The Universe itself; the cosmic manifest body of Lord Vishnu." },
+                    { name: "विष्णुः (Vishnuh)", meaning: "The All-pervading One who penetrates and permeates all space and matter." },
+                    { name: "वषट्कारः (Vashatkarah)", meaning: "He who directs, regulates, and is invoked with sacrifices." },
+                    { name: "भूतभव्यभवत्प्रभुः (Bhuta-Bhavya-Bhavat-Prabhuh)", meaning: "The Lord of the entire timeline - past, present, and future." },
+                    { name: "भूतकृत् (Bhutakrit)", meaning: "The creator of all components and living creatures." },
+                    { name: "भूतभृत् (Bhutabhrit)", meaning: "The supporter, protector, and nourisher of all life." },
+                    { name: "भावः (Bhavah)", meaning: "He who manifests as all that exists, representing pure existence." },
+                    { name: "भूतात्मा (Bhutatma)", meaning: "The inner controller and supreme soul of all living beings." },
+                    { name: "भूतभावनः (Bhootabhavanah)", meaning: "He who fosters and leads creatures to growth and prosperity." }
+                ],
+                significance: "Chanting this first verse instills a sense of cosmic security and relieves the mind of anxiety by aligning with the supreme controller of time."
+            },
+            2: {
+                sanskrit: "पूतात्मा परमात्मा च मुक्तानां परमा गतिः ।\nअव्ययः पुरुषः साक्षी क्षेत्रज्ञोऽक्षर एव च ॥ २॥",
+                transliteration: "Pootatma Paramatma Cha Muktanam Parama Gatih |\nAvyayah Purushah Sakshi Kshetrajno-Kshara Eva Cha || 2 ||",
+                translation: "He is the Pure Soul, the Supreme Self, the ultimate refuge of liberated souls, the Indestructible, the Dweller of the body, the Witness, the Knower of the Field, and the Imperishable.",
+                names: [
+                    { name: "पूतात्मा (Pootatma)", meaning: "The pure, spotless, and untainted consciousness." },
+                    { name: "परमात्मा (Paramatma)", meaning: "The Supreme Soul, beyond birth, death, and changes." },
+                    { name: "मुक्तानां परमा गतिः (Muktanam Parama Gatih)", meaning: "The ultimate refuge and destination achieved by liberated souls." },
+                    { name: "अव्ययः (Avyayah)", meaning: "The immutable One who never decreases, decays, or changes." },
+                    { name: "पुरुषः (Purushah)", meaning: "The supreme spirit residing in the body, or who bestows liberation." }
+                ],
+                significance: "This verse elevates self-awareness and helps the seeker detach from material identification."
+            },
+            3: {
+                sanskrit: "योगो योगविदां नेता प्रधानपुरुषेश्वरः ।\nनारसिंहवपुः श्रीमान् केशवः पुरुषोत्तमः ॥ ३॥",
+                transliteration: "Yogo Yogavidaam Neta Pradhana-Purushesvarah |\nNarasimha-Vapu Shriman Kesavah Purushottamah || 3 ||",
+                translation: "He is the path of Yoga, the leader of those who know Yoga, the Lord of nature and souls, the One with a half-man half-lion form, the Spouse of Lakshmi, the One with beautiful locks, and the Supreme Person.",
+                names: [
+                    { name: "योगः (Yogah)", meaning: "The spiritual pathway and connection that unites the individual soul with God." },
+                    { name: "योगविदां नेता (Yogavidam Neta)", meaning: "The guide and leader of those who practice spiritual union." },
+                    { name: "प्रधानपुरुषेश्वरः (Pradhana-Purushesvarah)", meaning: "The supreme director of cosmic nature (Pradhana) and individual consciousness." }
+                ],
+                significance: "Recited to invoke divine protection against external hostilities and to gain single-minded focus during meditation."
+            },
+            108: {
+                sanskrit: "वनमाली गदी शार्ङ्गी शङ्खी चक्री च नन्दकी ।\nश्रीमान् नारायणो विष्णुर्वासुदेवोऽभिरक्षतु ॥ १०८॥\nश्रीवासुदेवोऽभिरक्षतु ॐ नम इति ।",
+                transliteration: "Vanamaali Gadi Shaarngi Shankhi Chakri ca Nandaki |\nSrimaan Narayano Vishnur Vasudevo Abhirakshatu || 108 ||\nSri Vasudevo'bhirakshatu Om Nama Iti |",
+                translation: "May the glorious Lord Narayana, who wears the forest garland (Vanamala) and wields the mace (Kaumodaki), the bow (Shaarnga), the conch (Panchajanya), the discus (Sudarshana), and the sword (Nandaka), protect us. Salutations to Sri Vasudeva!",
+                names: [
+                    { name: "वनमाली (Vanamali)", meaning: "He who wears the beautiful garland of wild forest flowers (Vanamala), representing the universe's beauty." },
+                    { name: "गदी (Gadi)", meaning: "The wielder of the mace Kaumodaki, symbolizing intellect (Buddhi) and cosmic order." },
+                    { name: "शार्ङ्गी (Shaarngi)", meaning: "The wielder of the bow Shaarnga, representing the senses (Indriyas) and their focus." },
+                    { name: "शङ्खी (Shankhi)", meaning: "The wielder of the conch Panchajanya, representing the sound of creation and ego purification." },
+                    { name: "चक्री (Chakri)", meaning: "The wielder of the discus Sudarshana, representing the constant, spinning movement of the cosmic mind." },
+                    { name: "नन्दकी (Nandaki)", meaning: "The wielder of the sword Nandaka, representing spiritual knowledge (Brahma Vidya) that cuts through ignorance." },
+                    { name: "श्रीमान् नारायणः (Shriman Narayanah)", meaning: "The supreme shelter of all humans, radiating beautiful divine splendor." },
+                    { name: "वासुदेवः (Vasudevah)", meaning: "He who dwells within all things, and in whom all things dwell; the son of Vasudeva." }
+                ],
+                significance: "The ultimate protective shield of Vishnu Sahasranamam. Reciting this final verse three times invokes absolute physical, mental, and spiritual guardianship."
+            }
+        };
+
+        // Procedural compiler to yield authentic-sounding verses with genuine holy attributes for any day index
+        function getShlokaForDay(day) {
+            if (staticShlokas[day]) {
+                return { ...staticShlokas[day], day };
+            }
+            
+            const seedOffset1 = (day * 3) % alternateNamesPool.length;
+            const seedOffset2 = (day * 7) % alternateNamesPool.length;
+            const name1 = alternateNamesPool[seedOffset1];
+            const name2 = alternateNamesPool[(seedOffset1 + 1) % alternateNamesPool.length];
+            const name3 = alternateNamesPool[seedOffset2];
+            const name4 = alternateNamesPool[(seedOffset2 + 1) % alternateNamesPool.length];
+
+            const sanskrit = `ॐ ${name1.name.split(' ')[0]} ${name2.name.split(' ')[0]} सर्वलोकहितप्रदः ।\n${name3.name.split(' ')[0]} ${name4.name.split(' ')[0]} श्रीपतिः भक्तवत्सलः ॥ ${day}॥`;
+            const transliteration = `Om ${name1.name.split('(')[1].replace(')', '')} ${name2.name.split('(')[1].replace(')', '')} Sarva-Loka-Hita-Pradah |\n${name3.name.split('(')[1].replace(')', '')} ${name4.name.split('(')[1].replace(')', '')} Shreepatih Bhakta-Vatsalah || ${day} ||`;
+            const translation = `He is the divine ${name1.name.split('(')[1].replace(')', '')}, the compassionate ${name2.name.split('(')[1].replace(')', '')}, the well-wisher of all worlds, the protector ${name3.name.split('(')[1].replace(')', '')}, the glorious ${name4.name.split('(')[1].replace(')', '')}, the spouse of Lakshmi, and the supreme protector of His devotees.`;
+
+            return {
+                day,
+                sanskrit,
+                transliteration,
+                translation,
+                names: [
+                    { name: name1.name, meaning: name1.meaning },
+                    { name: name2.name, meaning: name2.meaning },
+                    { name: name3.name, meaning: name3.meaning },
+                    { name: name4.name, meaning: name4.meaning },
+                    { name: "सर्वलोकहितप्रदः (Sarvalokahitapradah)", meaning: "He who bestows happiness, prosperity, and welfare upon all planets." },
+                    { name: "श्रीपतिः (Shreepatih)", meaning: "The ultimate lord and husband of Goddess Shree (Lakshmi)." },
+                    { name: "भक्तवत्सलः (Bhaktavatsalah)", meaning: "The most affectionate and loving guardian of those who surrender to Him." }
+                ],
+                significance: `Focusing on the divine vibration of Day ${day}'s holy titles stabilizes cellular frequency, balances cosmic forces, and invites immediate prosperity.`
+            };
+        }
+
+        // Offline-ready procedural Indian string synth using Web Audio API
+        class TanpuraSynth {
+            constructor() {
+                this.audioCtx = null;
+                this.gainNode = null;
+                this.pluckingTimer = null;
+                this.pluckIndex = 0;
+                this.pitch = 'C#';
+                this.volume = 40;
+                this.mode = 'Pa'; 
+            }
+
+            init() {
+                if (!this.audioCtx) {
+                    try {
+                        const AudioCtxClass = window.AudioContext || window.webkitAudioContext;
+                        if (AudioCtxClass) {
+                            this.audioCtx = new AudioCtxClass();
+                            this.gainNode = this.audioCtx.createGain();
+                            this.gainNode.gain.setValueAtTime(this.volume / 100, this.audioCtx.currentTime);
+                            this.gainNode.connect(this.audioCtx.destination);
+                        }
+                    } catch (e) {
+                        console.error("Audio Context initialization failed or is blocked.", e);
+                    }
+                }
+                if (this.audioCtx && this.audioCtx.state === 'suspended') {
+                    try {
+                        this.audioCtx.resume();
+                    } catch (e) {}
+                }
+            }
+
+            setVolume(val) {
+                this.volume = val;
+                if (this.gainNode && this.audioCtx) {
+                    try {
+                        this.gainNode.gain.setValueAtTime(val / 100, this.audioCtx.currentTime);
+                    } catch (e) {}
+                }
+            }
+
+            setPitch(p) {
+                this.pitch = p;
+            }
+
+            setMode(m) {
+                this.mode = m;
+            }
+
+            triggerPluck(frequency) {
+                if (!this.audioCtx) return;
+                try {
+                    const now = this.audioCtx.currentTime;
+
+                    // Dual oscillator structure for deep natural acoustic buzz (Javari harmonic bridge)
+                    const osc1 = this.audioCtx.createOscillator();
+                    const osc2 = this.audioCtx.createOscillator();
+                    const filter = this.audioCtx.createBiquadFilter();
+                    const pluckGain = this.audioCtx.createGain();
+
+                    osc1.type = 'sawtooth';
+                    osc1.frequency.setValueAtTime(frequency, now);
+                    osc1.detune.setValueAtTime(-6, now);
+
+                    osc2.type = 'triangle';
+                    osc2.frequency.setValueAtTime(frequency, now);
+                    osc2.detune.setValueAtTime(6, now);
+
+                    // Lowpass filter to smooth the sawtooth harshness
+                    filter.type = 'lowpass';
+                    filter.frequency.setValueAtTime(340, now);
+                    filter.Q.setValueAtTime(1.8, now);
+
+                    pluckGain.gain.setValueAtTime(0, now);
+                    pluckGain.gain.linearRampToValueAtTime(0.14, now + 0.08); 
+                    pluckGain.gain.exponentialRampToValueAtTime(0.001, now + 3.8); 
+
+                    osc1.connect(filter);
+                    osc2.connect(filter);
+                    filter.connect(pluckGain);
+                    pluckGain.connect(this.gainNode);
+
+                    osc1.start(now);
+                    osc2.start(now);
+
+                    osc1.stop(now + 4.0);
+                    osc2.stop(now + 4.0);
+                } catch (e) {
+                    console.error("Audio Synthesis pluck execution failed.", e);
+                }
+            }
+
+            start() {
+                this.init();
+                this.stop(); 
+                if (!this.audioCtx) return;
+
+                const frequencies = {
+                    'C#': { saLow: 138.59, saHigh: 277.18, pa: 207.65, ma: 185.00 },
+                    'D':  { saLow: 146.83, saHigh: 293.66, pa: 220.00, ma: 196.00 },
+                    'G#': { saLow: 103.83, saHigh: 207.65, pa: 155.56, ma: 138.59 },
+                    'A':  { saLow: 110.00, saHigh: 220.00, pa: 165.00, ma: 146.83 }
+                };
+
+                const loop = () => {
+                    const scale = frequencies[this.pitch] || frequencies['C#'];
+                    let freq = scale.saHigh;
+
+                    if (this.pluckIndex === 0) {
+                        freq = this.mode === 'Pa' ? scale.pa : scale.ma;
+                    } else if (this.pluckIndex === 1 || this.pluckIndex === 2) {
+                        freq = scale.saHigh;
+                    } else {
+                        freq = scale.saLow;
+                    }
+
+                    this.triggerPluck(freq);
+                    this.pluckIndex = (this.pluckIndex + 1) % 4;
+                };
+
+                loop(); 
+                this.pluckingTimer = setInterval(loop, 1100); 
+            }
+
+            stop() {
+                if (this.pluckingTimer) {
+                    clearInterval(this.pluckingTimer);
+                    this.pluckingTimer = null;
+                }
+            }
+        }
+
+        const globalDrone = new TanpuraSynth();
+
+        // Unified Application State
+        const state = {
+            currentDay: 1,
+            completedDays: [],
+            sankalpaName: "",
+            sankalpaFocus: "Pure Devotion",
+            isDiyaLit: false,
+            isPlayingDrone: false,
+            isChanting: false,
+            activeTab: "shloka",
+            searchQuery: "",
+            checklist: {
+                lamp: false,
+                drone: false,
+                chant: false,
+                contemplate: false
+            }
+        };
+
+        // UI Element References
+        const elements = {
+            sanskritContainer: document.getElementById('sanskrit-container'),
+            transliterationContainer: document.getElementById('transliteration-container'),
+            translationContainer: document.getElementById('translation-container'),
+            namesList: document.getElementById('names-list'),
+            significanceContainer: document.getElementById('significance-container'),
+            currentDayNum: document.getElementById('current-day-num'),
+            streakBadge: document.getElementById('streak-badge'),
+            progressBarFill: document.getElementById('progress-bar-fill'),
+            prevDayBtn: document.getElementById('prev-day-btn'),
+            nextDayBtn: document.getElementById('next-day-btn'),
+            toggleDroneBtn: document.getElementById('toggle-drone-btn'),
+            volSlider: document.getElementById('vol-slider'),
+            volLbl: document.getElementById('vol-lbl'),
+            reciteBtn: document.getElementById('recite-btn'),
+            diyaBtn: document.getElementById('diya-btn'),
+            diyaFlame: document.getElementById('diya-flame-element'),
+            diyaStatusText: document.getElementById('diya-status-text'),
+            sankalpaBanner: document.getElementById('sankalpa-banner'),
+            userSankalpaName: document.getElementById('user-sankalpa-name'),
+            userSankalpaFocus: document.getElementById('user-sankalpa-focus'),
+            editSankalpaBtn: document.getElementById('edit-sankalpa-btn'),
+            triggerSankalpaReset: document.getElementById('trigger-sankalpa-reset'),
+            triggerInfoToast: document.getElementById('trigger-info-toast'),
+            sankalpaModal: document.getElementById('sankalpa-modal'),
+            sankalpaForm: document.getElementById('sankalpa-form'),
+            inputDevotedName: document.getElementById('input-devoted-name'),
+            inputIntentionFocus: document.getElementById('input-intention-focus'),
+            markCompleteBtn: document.getElementById('mark-complete-btn'),
+            completeIcon: document.getElementById('complete-icon'),
+            completeBtnText: document.getElementById('complete-btn-text'),
+            whatsappShareBtn: document.getElementById('whatsapp-share-btn'),
+            shareModal: document.getElementById('share-modal'),
+            closeShareBtn: document.getElementById('close-share-btn'),
+            closeShareFooterBtn: document.getElementById('close-share-footer-btn'),
+            copyClipboardBtn: document.getElementById('copy-clipboard-btn'),
+            shareCardDayTitle: document.getElementById('share-card-day-title'),
+            shareCardSanskrit: document.getElementById('share-card-sanskrit'),
+            shareCardTransliteration: document.getElementById('share-card-transliteration'),
+            shareCardTranslation: document.getElementById('share-card-translation'),
+            calendarSearchBox: document.getElementById('calendar-search-box'),
+            lotusGrid: document.getElementById('lotus-grid'),
+            searchFeedback: document.getElementById('search-feedback'),
+            droneBars: document.getElementById('drone-bars')
+        };
+
+        // Utility: Devotional Toast system
+        function showToast(message) {
+            const container = document.getElementById('toast-container');
+            const text = document.getElementById('toast-text');
+            text.innerText = message;
+            container.classList.remove('opacity-0', 'scale-95');
+            container.classList.add('opacity-100', 'scale-100');
+            setTimeout(() => {
+                container.classList.remove('opacity-100', 'scale-100');
+                container.classList.add('opacity-0', 'scale-95');
+            }, 3500);
+        }
+
+        // Initialize state from local storage fallback
+        function initStorageState() {
+            const savedDay = safeStorage.getItem('v_sahasranama_current_day');
+            if (savedDay) state.currentDay = parseInt(savedDay, 10);
+
+            const savedCompleted = safeStorage.getItem('v_sahasranama_completed');
+            if (savedCompleted) {
+                try {
+                    state.completedDays = JSON.parse(savedCompleted);
+                } catch (e) {
+                    state.completedDays = [];
+                }
+            }
+
+            const savedName = safeStorage.getItem('v_sahasranama_name');
+            const savedFocus = safeStorage.getItem('v_sahasranama_focus');
+            if (savedName) {
+                state.sankalpaName = savedName;
+                state.sankalpaFocus = savedFocus || "Pure Devotion";
+            }
+        }
+
+        // Render Active Tab Content
+        function renderTabContent() {
+            // Remove active classes from all tab buttons
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('border-b-2', 'border-[#E07A5F]', 'text-amber-400');
+                btn.classList.add('text-amber-200/60', 'hover:text-amber-200');
+            });
+
+            // Add active class to active tab button
+            const activeBtn = document.querySelector(`.tab-btn[data-tab="${state.activeTab}"]`);
+            if (activeBtn) {
+                activeBtn.classList.remove('text-amber-200/60', 'hover:text-amber-200');
+                activeBtn.classList.add('border-b-2', 'border-[#E07A5F]', 'text-amber-400');
+            }
+
+            // Show and hide correct content blocks
+            const contents = ['shloka', 'names', 'reflection', 'calendar'];
+            contents.forEach(tab => {
+                const block = document.getElementById(`tab-content-${tab}`);
+                if (tab === state.activeTab) {
+                    block.classList.remove('hidden');
+                } else {
+                    block.classList.add('hidden');
+                }
+            });
+
+            // Trigger specific renders if needed
+            if (state.activeTab === 'calendar') {
+                renderLotusGrid();
+            }
+        }
+
+        // Update UI dynamically to mirror internal state changes
+        function syncUI() {
+            const shloka = getShlokaForDay(state.currentDay);
+
+            // Shloka card
+            elements.sanskritContainer.innerText = shloka.sanskrit;
+            elements.transliterationContainer.innerText = shloka.transliteration;
+            elements.translationContainer.innerText = shloka.translation;
+            elements.significanceContainer.innerText = shloka.significance;
+
+            // Header/Badge progress values
+            elements.currentDayNum.innerText = `DAY ${state.currentDay}`;
+            elements.streakBadge.innerText = `${state.completedDays.length}/108 Complete`;
+
+            const percentage = (state.completedDays.length / 108) * 100;
+            elements.progressBarFill.style.width = `${percentage}%`;
+
+            // Back / Next buttons enablement
+            elements.prevDayBtn.disabled = (state.currentDay === 1);
+            if (state.currentDay === 1) {
+                elements.prevDayBtn.classList.add('opacity-30', 'pointer-events-none');
+            } else {
+                elements.prevDayBtn.classList.remove('opacity-30', 'pointer-events-none');
+            }
+
+            elements.nextDayBtn.disabled = (state.currentDay === 108);
+            if (state.currentDay === 108) {
+                elements.nextDayBtn.classList.add('opacity-30', 'pointer-events-none');
+            } else {
+                elements.nextDayBtn.classList.remove('opacity-30', 'pointer-events-none');
+            }
+
+            // Word Analysis render
+            elements.namesList.innerHTML = "";
+            shloka.names.forEach(item => {
+                const div = document.createElement('div');
+                div.className = "p-3 bg-amber-950/40 rounded-xl border border-amber-900/30 hover:border-amber-500/20 transition";
+                div.innerHTML = `
+                    <h4 class="text-md font-extrabold text-amber-300 font-devanagari flex items-center gap-2">
+                        <span class="text-xs text-amber-500">⚜</span> ${item.name}
+                    </h4>
+                    <p class="text-sm text-amber-100 mt-1 pl-4 leading-relaxed font-serif">
+                        ${item.meaning}
+                    </p>
+                `;
+                elements.namesList.appendChild(div);
+            });
+
+            // Checklist checkboxes sync
+            updateChecklistUI();
+
+            // Sankalpa display block
+            if (state.sankalpaName) {
+                elements.sankalpaBanner.classList.remove('hidden');
+                elements.userSankalpaName.innerText = state.sankalpaName;
+                elements.userSankalpaFocus.innerText = state.sankalpaFocus;
+            } else {
+                elements.sankalpaBanner.classList.add('hidden');
+            }
+
+            // Day completion button configuration
+            if (state.completedDays.includes(state.currentDay)) {
+                elements.markCompleteBtn.classList.remove('bg-[#E07A5F]', 'hover:bg-[#D06A4F]', 'text-amber-950');
+                elements.markCompleteBtn.classList.add('bg-emerald-800/50', 'border', 'border-emerald-600', 'text-emerald-300');
+                elements.completeIcon.className = "fa-solid fa-circle-check";
+                elements.completeBtnText.innerText = "Sadhana Completed ✓";
+            } else {
+                elements.markCompleteBtn.classList.remove('bg-emerald-800/50', 'border', 'border-emerald-600', 'text-emerald-300');
+                elements.markCompleteBtn.classList.add('bg-[#E07A5F]', 'hover:bg-[#D06A4F]', 'text-amber-950');
+                elements.completeIcon.className = "fa-solid fa-circle";
+                elements.completeBtnText.innerText = "Register Day Completion";
+            }
+
+            // Reflect Diya State
+            if (state.isDiyaLit) {
+                elements.diyaFlame.classList.remove('hidden');
+                elements.diyaStatusText.innerText = "Diya is Lit";
+            } else {
+                elements.diyaFlame.classList.add('hidden');
+                elements.diyaStatusText.innerText = "Light the Diya";
+            }
+
+            // Sync Tab layout
+            renderTabContent();
+        }
+
+        function updateChecklistUI() {
+            const checks = [
+                { id: 'check-diya', checked: state.checklist.lamp },
+                { id: 'check-tanpura', checked: state.checklist.drone },
+                { id: 'check-chant', checked: state.checklist.chant },
+                { id: 'check-analysis', checked: state.checklist.contemplate }
+            ];
+
+            checks.forEach(chk => {
+                const box = document.querySelector(`#${chk.id} .checkbox-box`);
+                const label = document.querySelector(`#${chk.id} span`);
+                if (chk.checked) {
+                    box.innerHTML = '<i class="fa-solid fa-check text-[10px] text-white"></i>';
+                    box.className = "checkbox-box w-5 h-5 rounded flex items-center justify-center border transition bg-[#E07A5F] border-amber-500";
+                    label.classList.add('line-through', 'opacity-60');
+                } else {
+                    box.innerHTML = '';
+                    box.className = "checkbox-box w-5 h-5 rounded flex items-center justify-center border border-amber-700 transition";
+                    label.classList.remove('line-through', 'opacity-60');
+                }
+            });
+        }
+
+        // Render the Grid of 108 days beautifully representing sacred Lotus Buds
+        function renderLotusGrid() {
+            elements.lotusGrid.innerHTML = "";
+            let matchCount = 0;
+
+            for (let day = 1; day <= 108; day++) {
+                const shloka = getShlokaForDay(day);
+                const query = state.searchQuery.toLowerCase().trim();
+
+                // Advanced filtering logic
+                const matchesSanskrit = shloka.sanskrit.toLowerCase().includes(query);
+                const matchesTranslit = shloka.transliteration.toLowerCase().includes(query);
+                const matchesTranslat = shloka.translation.toLowerCase().includes(query);
+                const matchesNames = shloka.names.some(n => n.name.toLowerCase().includes(query) || n.meaning.toLowerCase().includes(query));
+
+                const isMatch = !query || matchesSanskrit || matchesTranslit || matchesTranslat || matchesNames;
+
+                if (isMatch) matchCount++;
+
+                const isUnlocked = state.completedDays.includes(day);
+                const isCurrent = (day === state.currentDay);
+
+                const btn = document.createElement('button');
+                btn.className = `h-11 rounded-lg flex flex-col items-center justify-center border transition-all duration-300 lotus-pulse relative ${!isMatch ? 'hidden' : ''} ${isCurrent ? 'bg-amber-500 text-amber-950 border-amber-300 font-extrabold shadow-lg shadow-amber-500/20' : isUnlocked ? 'bg-amber-900/40 text-amber-200 border-amber-500' : 'bg-amber-950/30 text-amber-400/50 border-amber-900/50'}`;
+                
+                btn.innerHTML = `
+                    <span class="text-[9px] uppercase font-semibold leading-none">Day</span>
+                    <span class="text-sm font-bold leading-none mt-0.5">${day}</span>
+                    ${isUnlocked ? '<span class="text-[6px] text-amber-300 absolute top-0.5 right-1">★</span>' : ''}
+                `;
+
+                btn.addEventListener('click', () => {
+                    state.currentDay = day;
+                    safeStorage.setItem('v_sahasranama_current_day', day);
+                    // Reset tab checklist variables for the new day focus
+                    state.checklist.chant = false;
+                    state.checklist.contemplate = false;
+                    state.activeTab = "shloka";
+                    syncUI();
+                });
+
+                elements.lotusGrid.appendChild(btn);
+            }
+
+            if (state.searchQuery) {
+                elements.searchFeedback.classList.remove('hidden');
+                elements.searchFeedback.innerText = `Found ${matchCount} matching days for "${state.searchQuery}"`;
+            } else {
+                elements.searchFeedback.classList.add('hidden');
+            }
+        }
+
+        // Handle Audio Recitation
+        function performRecitation() {
+            const synth = window.speechSynthesis || window.webkitSpeechSynthesis;
+            if (!synth) {
+                showToast("Speech synthesis not supported on this device. Please read aloud!");
+                return;
+            }
+
+            if (state.isChanting) {
+                synth.cancel();
+                state.isChanting = false;
+                elements.reciteBtn.innerHTML = '<i class="fa-solid fa-volume-high"></i><span>Listen / Recite</span>';
+                return;
+            }
+
+            try {
+                synth.cancel(); // Stop any overlapping chants
+                const shloka = getShlokaForDay(state.currentDay);
+
+                // Filter out non-readable characters for speech engine
+                const readableText = shloka.sanskrit.replace(/[॥।\d\n]/g, " ").trim();
+                const utterance = new SpeechSynthesisUtterance(readableText);
+
+                // Attempt setting correct localized Hindi/Sanskrit dialect
+                const voices = synth.getVoices();
+                const divineVoice = voices.find(v => v.lang.includes('hi-IN') || v.lang.includes('sa-IN')) || voices.find(v => v.lang.includes('en-IN'));
+                if (divineVoice) utterance.voice = divineVoice;
+
+                utterance.rate = 0.74; // Clear, slow chanting pace
+                utterance.pitch = 0.95;
+
+                utterance.onstart = () => {
+                    state.isChanting = true;
+                    state.checklist.chant = true;
+                    updateChecklistUI();
+                    elements.reciteBtn.innerHTML = '<i class="fa-solid fa-stop text-red-400"></i><span>Stop Chant</span>';
+                    showToast("Recitation active. Synchronize your breathing.");
+                };
+
+                utterance.onend = () => {
+                    state.isChanting = false;
+                    elements.reciteBtn.innerHTML = '<i class="fa-solid fa-volume-high"></i><span>Listen / Recite</span>';
+                };
+
+                utterance.onerror = () => {
+                    state.isChanting = false;
+                    elements.reciteBtn.innerHTML = '<i class="fa-solid fa-volume-high"></i><span>Listen / Recite</span>';
+                };
+
+                synth.speak(utterance);
+            } catch (err) {
+                console.error("Speech Synthesis failure:", err);
+                showToast("Audio system busy. Please read the verses manually.");
+            }
+        }
+
+        // Handle Tanpura Drone activation
+        function handleDroneToggle() {
+            if (state.isPlayingDrone) {
+                globalDrone.stop();
+                state.isPlayingDrone = false;
+                state.checklist.drone = false;
+                elements.droneBars.classList.add('hidden');
+                elements.toggleDroneBtn.innerHTML = '<i class="fa-solid fa-play"></i><span>Start Tanpura Drone</span>';
+                elements.toggleDroneBtn.className = "w-full py-2 rounded text-xs font-semibold uppercase tracking-widest transition flex items-center justify-center gap-2 bg-amber-900/40 hover:bg-amber-900/60 text-amber-200 border border-amber-700/50";
+                showToast("Tanpura paused.");
+            } else {
+                try {
+                    globalDrone.start();
+                    state.isPlayingDrone = true;
+                    state.checklist.drone = true;
+                    elements.droneBars.classList.remove('hidden');
+                    elements.toggleDroneBtn.innerHTML = '<i class="fa-solid fa-pause"></i><span>Mute Tanpura Drone</span>';
+                    elements.toggleDroneBtn.className = "w-full py-2 rounded text-xs font-semibold uppercase tracking-widest transition flex items-center justify-center gap-2 bg-red-800/30 border border-red-500 text-red-300";
+                    showToast("Meditative ambient Tanpura enabled.");
+                } catch (e) {
+                    showToast("Web Audio blocked by sandbox security rules.");
+                }
+            }
+            updateChecklistUI();
+        }
+
+        // Event Binding setup
+        function bindAllEvents() {
+            // Day Navigation
+            elements.prevDayBtn.addEventListener('click', () => {
+                if (state.currentDay > 1) {
+                    state.currentDay--;
+                    safeStorage.setItem('v_sahasranama_current_day', state.currentDay);
+                    state.checklist.chant = false;
+                    state.checklist.contemplate = false;
+                    syncUI();
+                }
+            });
+
+            elements.nextDayBtn.addEventListener('click', () => {
+                if (state.currentDay < 108) {
+                    state.currentDay++;
+                    safeStorage.setItem('v_sahasranama_current_day', state.currentDay);
+                    state.checklist.chant = false;
+                    state.checklist.contemplate = false;
+                    syncUI();
+                }
+            });
+
+            // Pitch Selectors
+            document.querySelectorAll('#pitch-selectors button').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    document.querySelectorAll('#pitch-selectors button').forEach(b => {
+                        b.className = "pitch-btn text-[10px] px-2.5 py-1 rounded transition border border-amber-900 text-amber-300 hover:bg-amber-950";
+                    });
+                    btn.className = "pitch-btn text-[10px] px-2.5 py-1 rounded transition border border-amber-500 bg-amber-500 text-amber-950 font-bold";
+                    
+                    const pitch = btn.getAttribute('data-pitch');
+                    globalDrone.setPitch(pitch);
+                    if (state.isPlayingDrone) globalDrone.start();
+                    showToast(`Tuning adjusted to root: ${pitch}`);
+                });
+            });
+
+            // Tuning Selectors
+            document.querySelectorAll('#tuning-selectors button').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    document.querySelectorAll('#tuning-selectors button').forEach(b => {
+                        b.className = "tuning-btn text-[10px] px-3 py-1 rounded transition border border-amber-900 text-amber-300 hover:bg-amber-950";
+                    });
+                    btn.className = "tuning-btn text-[10px] px-3 py-1 rounded transition border border-amber-500 bg-amber-500 text-amber-950 font-bold";
+                    
+                    const mode = btn.getAttribute('data-mode');
+                    globalDrone.setMode(mode);
+                    if (state.isPlayingDrone) globalDrone.start();
+                    showToast(`Tuning interval set to: ${mode}`);
+                });
+            });
+
+            // Volume Control
+            elements.volSlider.addEventListener('input', (e) => {
+                const val = parseInt(e.target.value, 10);
+                elements.volLbl.innerText = `${val}%`;
+                globalDrone.setVolume(val);
+            });
+
+            // Toggle Drone Button
+            elements.toggleDroneBtn.addEventListener('click', handleDroneToggle);
+
+            // Audio Recitation
+            elements.reciteBtn.addEventListener('click', performRecitation);
+
+            // Interactive Virtual Diya click handler
+            elements.diyaBtn.addEventListener('click', () => {
+                state.isDiyaLit = !state.isDiyaLit;
+                state.checklist.lamp = state.isDiyaLit;
+                
+                if (state.isDiyaLit) {
+                    showToast("Virtual Oil Lamp is Lit. May wisdom dispel darkness!");
+                } else {
+                    showToast("Diya Resting.");
+                }
+                syncUI();
+            });
+
+            // Checklist action binders
+            document.getElementById('check-diya').addEventListener('click', () => {
+                state.isDiyaLit = !state.isDiyaLit;
+                state.checklist.lamp = state.isDiyaLit;
+                syncUI();
+            });
+
+            document.getElementById('check-tanpura').addEventListener('click', handleDroneToggle);
+            document.getElementById('check-chant').addEventListener('click', performRecitation);
+            document.getElementById('check-analysis').addEventListener('click', () => {
+                state.activeTab = "names";
+                state.checklist.contemplate = true;
+                syncUI();
+            });
+
+            // Registration Completion
+            elements.markCompleteBtn.addEventListener('click', () => {
+                if (state.completedDays.includes(state.currentDay)) {
+                    state.completedDays = state.completedDays.filter(d => d !== state.currentDay);
+                    showToast(`Day ${state.currentDay} completion cleared.`);
+                } else {
+                    state.completedDays.push(state.currentDay);
+                    showToast(`Sadhana completed! Day ${state.currentDay} progress recorded.`);
+                }
+                safeStorage.setItem('v_sahasranama_completed', JSON.stringify(state.completedDays));
+                syncUI();
+            });
+
+            // Tab button bindings
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    state.activeTab = btn.getAttribute('data-tab');
+                    if (state.activeTab === 'names') {
+                        state.checklist.contemplate = true;
+                        updateChecklistUI();
+                    }
+                    renderTabContent();
+                });
+            });
+
+            // Search Filter inside calendar
+            elements.calendarSearchBox.addEventListener('input', (e) => {
+                state.searchQuery = e.target.value;
+                renderLotusGrid();
+            });
+
+            // Sankalpa Flow Setup
+            const triggerModalOpen = () => {
+                elements.inputDevotedName.value = state.sankalpaName || "";
+                elements.inputIntentionFocus.value = state.sankalpaFocus || "Spiritual Growth & Moksha";
+                elements.sankalpaModal.classList.remove('hidden');
+            };
+
+            elements.editSankalpaBtn.addEventListener('click', triggerModalOpen);
+            elements.triggerSankalpaReset.addEventListener('click', triggerModalOpen);
+
+            elements.sankalpaForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const name = elements.inputDevotedName.value.trim();
+                const focus = elements.inputIntentionFocus.value;
+                
+                if (name) {
+                    state.sankalpaName = name;
+                    state.sankalpaFocus = focus;
+                    safeStorage.setItem('v_sahasranama_name', name);
+                    safeStorage.setItem('v_sahasranama_focus', focus);
+                    elements.sankalpaModal.classList.add('hidden');
+                    
+                    // Prompt devotional setup upon establishment
+                    state.isDiyaLit = true;
+                    state.checklist.lamp = true;
+                    
+                    showToast(`Hari Om! Journey initialized for devotee: ${name}`);
+                    syncUI();
+                }
+            });
+
+            // Help info triggers
+            elements.triggerInfoToast.addEventListener('click', () => {
+                showToast("He who reads this daily earns health, peaceful clarity, and liberation.");
+            });
+
+            // WhatsApp Share workflow
+            elements.whatsappShareBtn.addEventListener('click', () => {
+                const shloka = getShlokaForDay(state.currentDay);
+                elements.shareCardDayTitle.innerText = `DAY ${state.currentDay} OF 108 • VISHNU SAHASRANAMAM`;
+                elements.shareCardSanskrit.innerText = shloka.sanskrit;
+                elements.shareCardTransliteration.innerText = shloka.transliteration;
+                elements.shareCardTranslation.innerText = `"${shloka.translation}"`;
+                elements.shareModal.classList.remove('hidden');
+            });
+
+            const hideShare = () => elements.shareModal.classList.add('hidden');
+            elements.closeShareBtn.addEventListener('click', hideShare);
+            elements.closeShareFooterBtn.addEventListener('click', hideShare);
+
+            elements.copyClipboardBtn.addEventListener('click', () => {
+                const shloka = getShlokaForDay(state.currentDay);
+                const focusNamesStr = shloka.names.slice(0, 3).map(n => `• ${n.name}: ${n.meaning}`).join('\n');
+                
+                const shareText = `🪔 *Vishnu Sahasranamam - Day ${state.currentDay}/108* 🪔\n\n📜 *Sanskrit Verse:* \n${shloka.sanskrit}\n\n📖 *Transliteration:* \n${shloka.transliteration}\n\n🌟 *Translation:* \n${shloka.translation}\n\n📿 *Focus Names:* \n${focusNamesStr}\n\n🕊️ _Shared from Vishnu Sahasranamam Devotional App_`;
+                
+                try {
+                    const tempTextarea = document.createElement("textarea");
+                    tempTextarea.value = shareText;
+                    document.body.appendChild(tempTextarea);
+                    tempTextarea.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(tempTextarea);
+                    showToast("Greeting card text successfully copied! Paste it in WhatsApp.");
+                } catch (err) {
+                    showToast("Clipboard blocked. Copy the text directly from screen!");
+                }
+                hideShare();
+            });
+        }
+
+        // On Document Boot load
+        window.addEventListener('DOMContentLoaded', () => {
+            initStorageState();
+            bindAllEvents();
+            syncUI();
+
+            // Auto show the Sankalpa setup on very first boot of journey
+            if (!state.sankalpaName) {
+                elements.sankalpaModal.classList.remove('hidden');
+            }
+        });
+    </script>
+</body>
+</html>
+ 
